@@ -199,3 +199,14 @@ dialog::backdrop{background:#051428d9}
 .tobar{display:inline-flex;align-items:center;gap:16px;max-width:100%;margin-top:26px;padding:16px 22px 0 16px;border-radius:16px;background:#3a0d28;color:#fbeef4!important;text-align:left;text-decoration:none;border-bottom:7px solid #c58f45;line-height:1.35}
 .tobar svg{flex:none;width:58px;height:auto;margin-bottom:-1px;overflow:visible;transition:transform .25s}.tobar:hover>svg{transform:rotate(-5deg) translateY(-4px)}.tobar span{padding-bottom:14px}.tobar b{display:block;color:#ffd88f;font-size:1.15em}
 @media(max-width:700px){.hero .chart{margin-top:60px}}
+
+/* === backgrounds === */
+/* a real sky behind the dark pages, and the star-reader's dial behind the light ones */
+.wrist,.lords,.start,.map,.secrets,footer,dialog{background:radial-gradient(52rem 34rem at 12% 8%,#4a7fd059,transparent 70%),radial-gradient(46rem 40rem at 96% 60%,#7a5bd04d,transparent 70%),radial-gradient(40rem 30rem at 30% 100%,#1f9db83b,transparent 70%),url(img/bg/stars.svg) 50% 0/520px 520px var(--bg,#0c2f5a)}
+.wrist,.start,.map{background:url(img/bg/dial-light.svg) calc(100% + 15rem) 4rem/42rem no-repeat,radial-gradient(52rem 34rem at 80% 12%,#5b9be85e,transparent 70%),radial-gradient(46rem 40rem at 4% 80%,#7a5bd052,transparent 70%),url(img/bg/stars.svg) 50% 0/520px 520px var(--bg);background-blend-mode:soft-light,normal,normal,normal,normal}
+.paper{background:linear-gradient(#dfe9f2d4,#dfe9f2d4),url(img/bg/dial-blue.svg) calc(100% + 17rem) 2rem/46rem no-repeat,url(img/bg/dial-blue.svg) -20rem calc(100% + 14rem)/44rem no-repeat,radial-gradient(60rem 40rem at 50% 30%,#fff,#c3d6e8) var(--bg)}
+.wrist::after,.lords::after,.start::after,.map::after,.secrets::after{content:"";position:absolute;inset:0;background:url(img/bg/twinkle.svg) 40px 60px/410px 410px;opacity:.5;pointer-events:none;animation:twk 5s ease-in-out infinite alternate}
+.lords::after,.map::after{animation-duration:7s;animation-delay:-3s;background-position:200px 0}
+@keyframes twk{from{opacity:.12}to{opacity:.42}}
+.page>.wrap{position:relative;z-index:1}
+@media(max-width:759px){.wrist,.start,.map{background-size:30rem,auto,auto,520px 520px;background-position:calc(100% + 12rem) 1rem,0 0,0 0,50% 0}}
