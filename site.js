@@ -71,10 +71,9 @@ function show(){const m=by(location.hash.slice(1));if(!m){dlg.open&&dlg.close();
  ${link?`<a class="go" href="${encodeURI(link)}" target="_blank" rel="noopener">Play ${m.name}</a>`:""}
  <p class="said">${say(m)}</p>
  <h3>How to tell he likes you</h3><p>${m.tell}</p>
- <h3>Who you are</h3><div class="girl"><div class="pic"><svg class="over" viewBox="0 0 100 150" aria-hidden="true">${over(m.id)}</svg></div><div><b>${m.girl.name}</b><p>${m.girl.job}.</p><p>${m.girl.look}.</p><p>Comes with ${m.girl.pet.replace(/^(Nine|Seven)/,s=>s.toLowerCase())}.</p></div></div>
+
  ${Object.keys(m.ties).length?`<h3>The others</h3>${ties(m)}`:"<h3>The others</h3><p>They get very uncomfortable if you ask. They look at the empty chair, and then they look at you, and they say, \u201cWhat chair?\u201d</p>"}
  <button class="copy">Copy the link to this page</button></div></div>`;
- pic("girls/"+m.id,src=>{const p=$(".girl .pic",dlg);if(location.hash.slice(1)===m.id&&p)p.innerHTML=`<img src="${src}" alt="${m.girl.name}">`});
  if(!dlg.open){home=scrollY;dlg.showModal()}dlg.scrollTop=0;document.title=m.name+" | Born Under No Star"}
 dlg.addEventListener("click",e=>{if(e.target===dlg||e.target.closest(".close"))dlg.close();
  const c=e.target.closest(".copy");if(c){const u=location.href;(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>c.textContent="Link copied",()=>prompt("Copy this link:",u))}});
