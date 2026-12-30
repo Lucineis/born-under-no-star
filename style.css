@@ -210,3 +210,4 @@ dialog::backdrop{background:#051428d9}
 @keyframes twk{from{opacity:.12}to{opacity:.42}}
 .page>.wrap{position:relative;z-index:1}
 @media(max-width:759px){.wrist,.start,.map{background-size:30rem,auto,auto,520px 520px;background-position:calc(100% + 12rem) 1rem,0 0,0 0,50% 0}}
+.info{background:#0c2f5ad1}
