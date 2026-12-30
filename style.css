@@ -223,3 +223,25 @@ dl{grid-template-columns:1fr 1fr;gap:2rem 2.6rem}
 .tobar{display:inline-flex;align-items:center;gap:16px;max-width:100%;margin-top:26px;padding:16px 22px 0 16px;border-radius:16px;background:#3a0d28;color:#fbeef4!important;text-align:left;text-decoration:none;border-bottom:7px solid #c58f45;line-height:1.35}
 .tobar svg{flex:none;width:58px;height:auto;margin-bottom:-1px;overflow:visible;transition:transform .25s}.tobar:hover>svg{transform:rotate(-5deg) translateY(-4px)}.tobar span{padding-bottom:14px}.tobar b{display:block;color:#ffd88f;font-size:1.15em}
 @media(max-width:700px){.hero .chart{margin-top:66px}}
+
+/* painted sky at the top. Every animal in it is a link */
+.paint{position:relative;width:100%;z-index:0}
+.paint img{display:block;width:100%;height:auto;-webkit-mask:linear-gradient(#000 86%,#0000);mask:linear-gradient(#000 86%,#0000)}
+.paint h1{position:absolute;left:26%;right:24.5%;top:19%;height:37%;display:grid;place-content:center;justify-items:center;text-align:center;font-size:5.7vw;line-height:1.12;pointer-events:none;filter:drop-shadow(0 2px 0 #2a1604) drop-shadow(0 0 1.4vw #060a1c) drop-shadow(0 0 1.4vw #ffca5e55)}
+.paint h1 span{display:block;white-space:nowrap}
+.beasts a{position:absolute;aspect-ratio:1;translate:-50% -50%;border-radius:50%;display:grid;place-items:end center;text-decoration:none;transition:background .25s}
+.beasts a:hover,.beasts a:focus-visible{background:radial-gradient(closest-side,#ffe2904d,#ffe29000)}
+.beasts b{opacity:0;font-size:clamp(.9rem,1.35vw,1.3rem);line-height:1;padding:.3em .8em .38em;border-radius:99px;color:#ffe6ac;background:#0a0f2ce6;box-shadow:0 0 0 1.5px #d9a441;transition:opacity .2s}
+.beasts a:hover b,.beasts a:focus-visible b{opacity:1}
+.hero .chart{margin-top:clamp(.6rem,2vw,1.6rem)}
+.mid{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;font:700 clamp(1.7rem,min(7.4vw,5.6svh),3.6rem)/1.1 "Cinzel Decorative",serif;pointer-events:none;filter:drop-shadow(0 2px 0 #2a1604) drop-shadow(0 0 18px #ffca5e66)}
+.mid span{background:var(--foil);-webkit-background-clip:text;background-clip:text;color:transparent}
+.orb,.orb::before{animation-play-state:paused}.chart.landed .orb,.chart.landed .orb::before{animation-play-state:running}
+@media(max-width:759px){.hero{padding-top:56px}.paint img{-webkit-mask:linear-gradient(#0000,#000 9% 86%,#0000);mask:linear-gradient(#0000,#000 9% 86%,#0000)}.paint h1{font-size:6.7vw;left:23%;right:23%}.beasts b{display:none}}
+
+/* painted map */
+#mapsvg{overflow:hidden;box-shadow:0 0 0 2px #0a0f2c,0 0 0 5px #d9a441,0 18px 44px #000b}
+.pin .ring{fill:#0a0f2c;stroke:#ffe6a0;stroke-width:1.6;filter:drop-shadow(0 1px 3px #000)}.pin .seal{pointer-events:none}.pin svg{fill:#fff3d0;color:#fff3d0;pointer-events:none}
+.pin text{font-size:13.5px;pointer-events:none}
+.pin:hover .ring,.pin[aria-pressed=true] .ring,.pin:focus-visible .ring{stroke:#fff;stroke-width:3;fill:#a8701f}
+@media(min-width:760px){.mapbox{grid-template-columns:1.35fr 1fr}}

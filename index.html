@@ -7,22 +7,25 @@
 <meta name="description" content="Twelve lords. One bare wrist. And somebody they won't talk about. A dark fantasy zodiac romance series by Luci.">
 <meta property="og:title" content="Born Under No Star">
 <meta property="og:description" content="Twelve lords. One bare wrist. And somebody they won't talk about. Find out which one you belong to.">
-<meta property="og:image" content="https://lucineis.github.io/born-under-no-star/img/preview.jpg?v=2">
+<meta property="og:image" content="https://lucineis.github.io/born-under-no-star/img/preview.jpg?v=3">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#060a1c">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230c2f5a'/><path d='M7 23 12 9l9 4 4 11' fill='none' stroke='%23dcebf7' stroke-width='1.500'/><g fill='%23fff'><circle cx='7' cy='23' r='2.500'/><circle cx='12' cy='9' r='3'/><circle cx='21' cy='13' r='2'/><circle cx='25' cy='24' r='2.500'/></g></svg>">
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
 <div class="sky" aria-hidden="true"></div><canvas id="stars" aria-hidden="true"></canvas>
 <header class="hero" id="top">
 <a class="barlink" href="/" aria-label="Back to the bar: all of Luci&#39;s series"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h18c0 6-4 8-9 8S3 15 3 9zM12 17v5M8 22h8"/><ellipse cx="12" cy="4" rx="5" ry="1.700"/></svg>The bar</a>
+<div class="paint"><img src="img/hero.jpg" width="1536" height="1024" alt="" fetchpriority="high">
+<h1><span>Born Under</span> <span>No Star</span></h1>
+<div class="beasts" role="group" aria-label="The twelve signs. Tap one to meet its lord."><a href="#torvald" aria-label="Aries. Meet Torvald" style="left:19.21%;top:12.70%;width:12.37%"><b>Torvald</b></a><a href="#bram" aria-label="Taurus. Meet Bram" style="left:33.20%;top:9.77%;width:12.37%"><b>Bram</b></a><a href="#caspian" aria-label="Gemini. Meet Caspian" style="left:51.11%;top:8.79%;width:12.37%"><b>Caspian</b></a><a href="#edmund" aria-label="Cancer. Meet Edmund" style="left:68.03%;top:9.77%;width:12.37%"><b>Edmund</b></a><a href="#aurelio" aria-label="Leo. Meet Aurelio" style="left:84.64%;top:11.72%;width:12.37%"><b>Aurelio</b></a><a href="#anselm" aria-label="Virgo. Meet Anselm" style="left:92.97%;top:26.86%;width:9.77%"><b>Anselm</b></a><a href="#leopold" aria-label="Libra. Meet Leopold" style="left:93.55%;top:41.80%;width:10.16%"><b>Leopold</b></a><a href="#nazir" aria-label="Scorpio. Meet Nazir" style="left:86.59%;top:59.57%;width:13.02%"><b>Nazir</b></a><a href="#roan" aria-label="Sagittarius. Meet Roan" style="left:64.45%;top:66.41%;width:13.67%"><b>Roan</b></a><a href="#aldric" aria-label="Capricorn. Meet Aldric" style="left:36.78%;top:66.41%;width:13.67%"><b>Aldric</b></a><a href="#soren" aria-label="Aquarius. Meet Soren" style="left:16.28%;top:59.57%;width:13.02%"><b>Soren</b></a><a href="#ilya" aria-label="Pisces. Meet Ilya" style="left:8.79%;top:43.46%;width:11.72%"><b>Ilya</b></a></div></div>
 <div class="chart">
 <svg id="wheel" viewBox="0 0 400 400" aria-hidden="true"></svg>
-<h1><span>Born</span> <span>Under</span> <span>No Star</span></h1>
+<p class="mid" aria-hidden="true"><span>Tap</span> <span>a face</span></p>
 <div id="orbs" role="group" aria-label="The twelve lords. Tap one to meet him."></div>
 </div>
-<p class="say" aria-live="polite">Three hundred years ago the zodiac fell out of the sky. All twelve of them landed as men, and every one of them wants you. Tap a face.</p>
+<p class="say" aria-live="polite">Three hundred years ago the zodiac fell out of the sky. All twelve of them landed as men, and every one of them wants you.</p>
 <nav aria-label="Sections"><a href="#wrist">Whose are you?</a><a href="#lords">The lords</a><a href="#start">Where to start</a><a href="#map">The realms</a></nav>
 </header>
 <main>
@@ -44,11 +47,8 @@
 <section class="page lords" id="lords"><div class="wrap"><h2>The lords</h2><p class="lede">Each one's his own story, and you're somebody new in every one. You can be human, or you can have ears and a tail. Tap a man to meet him.</p><div class="plates"></div><div class="gap"></div></div></section>
 <section class="page tells"><div class="wrap"><h2>How to tell he likes you</h2><p class="lede">None of them would ever say so. You've got to know what to look for.</p><div class="frame"><ul></ul></div></div></section>
 <section class="page start" id="start"><div class="wrap"><h2>Where to start</h2><p class="lede">Any order you like. There's only one rule, and it's about somebody you might not have noticed yet: save him for last.</p><div class="mood" role="group" aria-label="Pick a mood"></div><div class="picks" aria-live="polite"></div></div></section>
-<section class="page map" id="map"><div class="wrap"><h2>The twelve realms</h2><p class="lede">They split the land up between them, and they've been arguing about it ever since. Tap a place.</p><div class="mapbox"><svg id="mapsvg" viewBox="-6 6 420 458" role="group" aria-label="Map of the twelve realms">
-<defs><linearGradient id="foil" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0be"/><stop offset=".3" stop-color="#c98f35"/><stop offset=".55" stop-color="#ffe9a8"/><stop offset=".8" stop-color="#a9702a"/><stop offset="1" stop-color="#f3cf7a"/></linearGradient><clipPath id="lc"><path d="M118 34c34-20 74-6 108-14s78-8 118 8c32 12 46 40 44 74s10 60 4 92 8 62 2 96 10 66 2 100c-6 30-40 40-76 42s-66 14-104 8-60 2-88-18-26-42-30-62-24-26-22-52-22-34-18-62-10-42 0-66 10-36 20-60-2-66 40-86z"/></clipPath></defs><path class="shore" transform="translate(-7 -8) scale(1.03)" d="M118 34c34-20 74-6 108-14s78-8 118 8c32 12 46 40 44 74s10 60 4 92 8 62 2 96 10 66 2 100c-6 30-40 40-76 42s-66 14-104 8-60 2-88-18-26-42-30-62-24-26-22-52-22-34-18-62-10-42 0-66 10-36 20-60-2-66 40-86z"/><path class="shore" transform="translate(-14 -16) scale(1.06)" d="M118 34c34-20 74-6 108-14s78-8 118 8c32 12 46 40 44 74s10 60 4 92 8 62 2 96 10 66 2 100c-6 30-40 40-76 42s-66 14-104 8-60 2-88-18-26-42-30-62-24-26-22-52-22-34-18-62-10-42 0-66 10-36 20-60-2-66 40-86z"/><path class="land" d="M118 34c34-20 74-6 108-14s78-8 118 8c32 12 46 40 44 74s10 60 4 92 8 62 2 96 10 66 2 100c-6 30-40 40-76 42s-66 14-104 8-60 2-88-18-26-42-30-62-24-26-22-52-22-34-18-62-10-42 0-66 10-36 20-60-2-66 40-86z"/><g id="glow" clip-path="url(#lc)"></g>
-<g class="seas"><path d="M12 128q8-7 16 0t16 0M20 226q8-7 16 0t16 0M8 290q8-7 16 0t16 0M34 432q8-7 16 0t16 0M10 326q8-7 16 0t16 0"/></g>
-<path class="border" d="M118 122c40-14 60 0 92-10s36-6 62-2 50 40 116 26M272 110c-8 40 14 56 4 92s-20 40-60 52M276 202c30 30 70 20 116 44M216 254c-40-20-80-20-142-42M216 254c-10 40-40 40-116 66M216 254c10 30 14 40 10 88s4 60-8 76M226 342c40-10 56-4 84 2s50-10 82-10M310 344c-10 30 0 50-4 72"/>
-<path class="road" d="M205 96C214 150 204 200 216 254M330 122c-30 50-70 80-114 132M196 186l20 68M118 184c40 16 70 40 98 70M318 216c-40 10-70 20-102 38M146 268c30 2 50-2 70-14M294 290c-30-4-50-20-78-36M182 338c20-20 30-50 34-84M258 366c-20-40-30-70-42-112M338 368c-50-30-90-70-122-114M82 356c50-20 100-50 134-102"/>
+<section class="page map" id="map"><div class="wrap"><h2>The twelve realms</h2><p class="lede">They split the land up between them, and they've been arguing about it ever since. Tap a place.</p><div class="mapbox"><svg id="mapsvg" viewBox="0 0 400 444.4" role="group" aria-label="Map of the twelve realms">
+<defs><linearGradient id="foil" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0be"/><stop offset=".3" stop-color="#c98f35"/><stop offset=".55" stop-color="#ffe9a8"/><stop offset=".8" stop-color="#a9702a"/><stop offset="1" stop-color="#f3cf7a"/></linearGradient></defs><image href="img/map.jpg" width="400" height="444.4"/>
 <g id="pins"></g></svg><div class="place frame" aria-live="polite"></div></div></div></section>
 <section class="page web" id="web"><div class="wrap"><h2>Who can't stand who</h2><p class="lede">They've had three hundred years of dinner parties. Tap a man to see how it's going.</p><div class="webbox"><svg id="websvg" viewBox="0 0 640 640" role="group" aria-label="How the lords get on"></svg><div class="webtext frame" aria-live="polite"></div></div></div></section>
 <section class="page secrets" id="secrets"><div class="wrap"><h2>Not for daylight</h2><p class="lede">These give away the worst of it. Hold one up to the light only if you've finished his story, or if you can't help yourself.</p><div class="sheets"></div></div></section>
@@ -59,5 +59,5 @@
 <path d="M39 44h22v8H39z" fill="#c58f45"></path><path d="M39 44h9v8h-9z" fill="#ffe3a8"></path><circle cx="50" cy="37" r="8" fill="#28337a"></circle><path d="M50 29a8 8 0 0 0-8 8h8z" fill="#a9b8ff"></path>
 <rect x="28" y="109" width="44" height="46" rx="4" fill="#fff3d6"></rect><rect x="30.500" y="111.5" width="39" height="41" rx="2.500" fill="none" stroke="#b07a34"></rect><svg x="36" y="118" width="28" height="28" viewBox="0 0 24 24" fill="currentColor" color="#5a1540"><path d="M4 17L10 9l5 5 5-9" fill="none" stroke="currentColor"></path><circle cx="4" cy="17" r="2.400"></circle><circle cx="10" cy="9" r="2"></circle><circle cx="15" cy="14" r="2"></circle><circle cx="20" cy="5" r="2.800"></circle></svg></svg><span><b>Back to the bar</b>The drinks are written in the stars.</span></a></div></footer>
 <dialog id="prof" aria-labelledby="pname"></dialog>
-<script src="links.js"></script><script src="sky.js"></script><script src="data.js?v=2"></script><script src="site.js?v=3"></script>
+<script src="links.js"></script><script src="sky.js"></script><script src="data.js?v=3"></script><script src="site.js?v=4"></script>
 </body></html>

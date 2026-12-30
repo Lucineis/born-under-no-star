@@ -17,6 +17,8 @@ const found={};
 function pic(path,cb){if(path in found){found[path]&&cb(found[path]);return}
  const ext=["jpg","png","webp","jpeg"];let i=0;const t=new Image;t.onload=()=>{found[path]=t.src;cb(t.src)};t.onerror=()=>++i<ext.length?t.src=`img/${path}.${ext[i]}`:found[path]="";t.src=`img/${path}.${ext[0]}`}
 
+// the faces fall into place when you scroll down to them
+new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){$(".chart").classList.add("landed");o.disconnect()}},{threshold:.25}).observe($(".chart"));
 // the wheel: twelve signs, and a gap
 const SLOTS=["aries","taurus","gemini","cancer","leo","virgo","libra","scorpio","","sagittarius","capricorn","aquarius","pisces"];
 const talk=$(".say"),wheel=$("#wheel"),orbs=$("#orbs");
@@ -100,26 +102,12 @@ function mood(k){mb.querySelectorAll("button").forEach(b=>b.setAttribute("aria-p
  $(".picks").innerHTML=`<p>${MOODS[k][1]}</p>`+MOODS[k][2].map(by).map(m=>`<button class="pick" data-man="${m.id}"><video ${still?"":"autoplay"} muted loop playsinline preload="none" poster="img/banners/${m.id}.jpg" aria-label="${m.name}, ${m.title}"><source src="img/banners/${m.id}.mp4" type="video/mp4"></video><span>${m.hook}</span></button>`).join("")}
 for(const k in MOODS){const b=document.createElement("button");b.dataset.k=k;b.textContent=MOODS[k][0];b.onclick=()=>mood(k);mb.append(b)}mood("laugh");
 
-const ICO={
-rimewald:"M-26 16L-9-14 0 2 9-20 27 16zM-14-5l5 4 4-4M4-11l5 5 5-4",
-redmarches:"M-26 16L-13-8 0 16zM0 16L13-12 27 16zM-13-8v-9l8 3-8 3M13-12v-9l8 3-8 3M-13 16V6M13 16V4",
-evergone:"M-16 12L-26 12-16-12-6 12zM16 12L6 12 16-12 26 12zM0 16L-12 16 0-18 12 16zM0 16v5M-16 12v5M16 12v5",
-saltings:"M-18 8V-8h7v-9h7v5h6v-8h8v12h8V8zM-14 8l-8 10M-5 8l-4 11M5 8l4 11M14 8l8 10M-3 8V1h5v7",
-goldenacre:"M0 18V-6M0-18c5 4 5 8 0 12-5-4-5-8 0-12M0 0c2-6 6-8 11-7-1 5-5 8-11 7M0 0c-2-6-6-8-11-7 1 5 5 8 11 7M0 9c2-6 6-8 11-7-1 5-5 8-11 7M0 9c-2-6-6-8-11-7 1 5 5 8 11 7",
-evenlands:"M-24 16V0h12v-6L0-17 12-6v6h12v16zM-3 16V7h6v9M0-17v-7M-3-21h6M-18 5v6M18 5v6",
-verity:"M0-20V14M-10 16h20M-20-12L0-16 20-12M-20-12l-7 14h14zM20-12L13 2h14z",
-parallax:"M-14 16L-22-4-10-20 0-4zM0 16L-6-8 4-22 14-8 8 16zM14 16l4-20 9 8-3 12zM-10-20l-4 36M4-22L2 16",
-sablevale:"M0 0c-8-4-9-14 0-19 9 5 8 15 0 19M0 0c-4-8-14-9-19 0 5 9 15 8 19 0M0 0c4-8 14-9 19 0-5 9-15 8-19 0M0 0v19M0 14c4-5 8-6 12-5M0 14c-4-5-8-6-12-5",
-solace:"M-11 0a11 11 0 1 0 22 0 11 11 0 1 0-22 0M0-15v-7M0 15v7M-15 0h-7M15 0h7M-11-11l-5-5M11-11l5-5M-11 11l-5 5M11 11l5 5",
-hush:"M-18 6V-5l7-7 7 7V6zM2 6V-2l7-7 7 7v8zM-26-18q6-6 13 0t13 0 13 0 13 0M-26 14q6-6 13 0t13 0 13 0 13 0",
-overcast:"M-5 4L-3-20 0-26 3-20 5 4zM-3-12H3M-4-4H4M-20 16a8 8 0 0 1 2-15 10 10 0 0 1 16 0 9 9 0 0 1 15 1 7 7 0 0 1 5 14z"};
-const pins=$("#pins"),SEA=["hush","overcast"];
+const pins=$("#pins");
 function place(p){pins.querySelectorAll(".pin").forEach(g=>g.setAttribute("aria-pressed",g.dataset.id===p.id));
  const box=$(".place");box.innerHTML=`<h3>${p.name}</h3><p>${p.text}</p>${p.who?`<button data-man="${p.who}">Meet ${by(p.who).name}</button>`:""}`;
  if(p.who)pic("scenes/"+p.id,src=>{if($(`[data-id=${p.id}]`,pins).getAttribute("aria-pressed")==="true"&&!box.querySelector("img")){const im=new Image;im.src=src;im.alt=p.name;box.prepend(im)}})}
-{const gl=$("#glow");gl.innerHTML=`<defs>${PLACES.map(p=>`<radialGradient id="gl-${p.id}"><stop stop-color="${COL[p.who]}"/><stop offset=".45" stop-color="${COL[p.who]}" stop-opacity=".75"/><stop offset="1" stop-color="${COL[p.who]}" stop-opacity="0"/></radialGradient>`).join("")}</defs>`+PLACES.filter(p=>!SEA.includes(p.id)).map(p=>`<circle cx="${p.x}" cy="${p.y}" r="92" fill="url(#gl-${p.id})"/>`).join("")}
-for(const p of PLACES){const g=mk("g","pin"+(SEA.includes(p.id)?" sea":""));g.dataset.id=p.id;g.setAttribute("aria-label",p.name);g.setAttribute("transform",`translate(${p.x} ${p.y})`);g.innerHTML=`<rect class="hit" x="-38" y="-30" width="76" height="72"/><path class="ico" d="${ICO[p.id]}"/><text y="36">${p.name.replace(/^The /,"")}</text>`;press(g,()=>place(p));pins.append(g)}
-{const g=mk("g","pin");g.dataset.id="cross";g.setAttribute("aria-label","A crossroads");g.setAttribute("transform","translate(216 254)");g.innerHTML='<circle class="hit" r="20"/><circle class="ico" r="3.500"/>';press(g,()=>place({id:"cross",name:"A crossroads",text:"All of the roads meet here. There's a signpost with twelve arms on it, and somebody's painted it beautifully. There isn't anything else. You thought for a moment that you could smell bread."}));pins.append(g)}
+for(const p of PLACES){const g=mk("g","pin"),m=by(p.who);g.dataset.id=p.id;g.setAttribute("aria-label",p.name);g.setAttribute("transform",`translate(${p.x} ${p.y})`);g.innerHTML=`<rect class="hit" x="-34" y="-20" width="68" height="50"/><circle class="ring" r="12.500"/><circle class="seal" r="10.500" fill="${COL[p.who]}"/><svg x="-7.500" y="-7.500" width="15" height="15" viewBox="0 0 24 24">${SKY[m.id].g?`<path d="${SKY[m.id].g}"/>`:OPH}</svg><text y="26">${p.name.replace(/^The /,"")}</text>`;press(g,()=>place(p));pins.append(g)}
+{const g=mk("g","pin");g.dataset.id="cross";g.setAttribute("aria-label","A crossroads");g.setAttribute("transform","translate(268 146)");g.innerHTML='<circle class="hit" r="17"/><circle class="ring" r="4.500"/>';press(g,()=>place({id:"cross",name:"A crossroads",text:"All of the roads meet here. There's a signpost with twelve arms on it, and somebody's painted it beautifully. There isn't anything else. You thought for a moment that you could smell bread."}));pins.append(g)}
 place(PLACES[0]);
 
 $("#websvg").innerHTML='<defs><clipPath id="nc"><circle r="39"/></clipPath></defs>';
