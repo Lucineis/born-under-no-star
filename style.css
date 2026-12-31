@@ -245,3 +245,6 @@ dl{grid-template-columns:1fr 1fr;gap:2rem 2.6rem}
 .pin text{font-size:13.5px;pointer-events:none}
 .pin:hover .ring,.pin[aria-pressed=true] .ring,.pin:focus-visible .ring{stroke:#fff;stroke-width:3;fill:#a8701f}
 @media(min-width:760px){.mapbox{grid-template-columns:1.35fr 1fr}}
+
+/* the painted bottle, straight off the bar */
+.tobar>img{flex:none;width:auto;height:124px;margin:0 0 -1px;border:0;border-radius:0;box-shadow:none;background:none;filter:drop-shadow(0 3px 5px #0007);transition:transform .25s}.tobar:hover>img{transform:rotate(-5deg) translateY(-4px)}
