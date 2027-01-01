@@ -250,3 +250,8 @@ dl{grid-template-columns:1fr 1fr;gap:2rem 2.6rem}
 .tobar>img{flex:none;width:auto;height:124px;margin:0 0 -1px;border:0;border-radius:0;box-shadow:none;background:none;filter:drop-shadow(0 3px 5px #0007);transition:transform .25s}.tobar:hover>img{transform:rotate(-5deg) translateY(-4px)}
 /* tapping fast is just tapping: no double-tap zoom on phones (pinching still works) */
 html,a,button,summary,label,input,[role=button]{touch-action:manipulation}
+
+/* crisp painted walls for big screens, phones keep the small ones */
+@media(min-width:1000px){
+.sky{background-image:url(img/bg/night-wide-xl.webp)}
+}
