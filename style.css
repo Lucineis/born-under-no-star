@@ -275,6 +275,7 @@ dialog .mban{display:block;width:100%;height:auto;aspect-ratio:3/1;object-fit:co
 .w-night{--f1:url(img/frames/night-top.webp);--f2:url(img/frames/night-mid.webp);--f3:url(img/frames/night-bot.webp);--t:0.372;--m:0.248;--b:0.888;--wall:#090a0f;--open:0.32;--sill:0.81}
 .w-feast{--f1:url(img/frames/feast-top.webp);--f2:url(img/frames/feast-mid.webp);--f3:url(img/frames/feast-bot.webp);--t:0.496;--m:0.244;--b:0.768;--wall:#170609;--open:0.4;--sill:0.67}
 .w-eclipse{--f1:url(img/frames/eclipse-top.webp);--f2:url(img/frames/eclipse-mid.webp);--f3:url(img/frames/eclipse-bot.webp);--t:0.404;--m:0.506;--b:0.598;--wall:#120b13;--open:0.31;--sill:0.55}
+.w-feast2{--f1:url(img/frames/feast2-top.webp);--f2:url(img/frames/feast2-mid.webp);--f3:url(img/frames/feast2-bot.webp);--t:0.59;--m:0.222;--b:0.696;--wall:#190509;--open:0.43;--sill:0.66}
 @media(min-width:1000px){
 .w-aldric{--f1:url(img/frames/aldric-top-xl.webp);--f2:url(img/frames/aldric-mid-xl.webp);--f3:url(img/frames/aldric-bot-xl.webp)}
 .w-torvald{--f1:url(img/frames/torvald-top-xl.webp);--f2:url(img/frames/torvald-mid-xl.webp);--f3:url(img/frames/torvald-bot-xl.webp)}
@@ -292,6 +293,7 @@ dialog .mban{display:block;width:100%;height:auto;aspect-ratio:3/1;object-fit:co
 .w-night{--f1:url(img/frames/night-top-xl.webp);--f2:url(img/frames/night-mid-xl.webp);--f3:url(img/frames/night-bot-xl.webp)}
 .w-feast{--f1:url(img/frames/feast-top-xl.webp);--f2:url(img/frames/feast-mid-xl.webp);--f3:url(img/frames/feast-bot-xl.webp)}
 .w-eclipse{--f1:url(img/frames/eclipse-top-xl.webp);--f2:url(img/frames/eclipse-mid-xl.webp);--f3:url(img/frames/eclipse-bot-xl.webp)}
+.w-feast2{--f1:url(img/frames/feast2-top-xl.webp);--f2:url(img/frames/feast2-mid-xl.webp);--f3:url(img/frames/feast2-bot-xl.webp)}
 }
 .info,.hall{container-type:inline-size}
 :where(.wall){--open:.07;--sill:.12;--t:0;--m:1;--b:0;--f1:none;--f2:none;--f3:none;--wall:#0a0f24}
