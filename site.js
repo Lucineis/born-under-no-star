@@ -82,8 +82,8 @@ const ties=m=>`<ul class="ties">${Object.entries(m.ties).map(([k,v])=>`<li><butt
 const dlg=$("#prof");let home=0;
 function show(){const m=by(location.hash.slice(1));if(!m){dlg.open&&dlg.close();return}
  const link=(window.BOT_LINKS||{})[m.id];
- dlg.innerHTML=`<div class="bar"><button class="close">Close</button></div><div class="prof"><div class="pic"><img src="img/men/${m.id}.jpg" alt="${m.name}" width="800" height="1200"></div><div class="info">${gem(m)}
- <h2 id="pname" tabindex="-1" autofocus>${m.name}</h2><p>${m.title}. Looks ${m.looks}. ${m.realm?`His is ${m.realm}.`:"He hasn't got a realm. He's got an inn."}</p><p class="hook">${m.hook}</p><p class="about">${m.about}</p>
+ dlg.innerHTML=`<div class="bar"><button class="close">Close</button></div><div class="prof"><div class="pic"><img src="img/men/${m.id}.jpg" alt="${m.name}" width="800" height="1200"></div><div class="info"><div class="wall w-${m.id}">${gem(m)}
+ <h2 id="pname" tabindex="-1" autofocus>${m.name}</h2><p>${m.title}. Looks&nbsp;${m.looks}. ${m.realm?`His is ${m.realm}.`:"He hasn't got a realm. He's got an inn."}</p><p class="hook">${m.hook}</p><p class="about">${m.about}</p>
  ${m.last?'<p class="warn">Play him last. All twelve of the others are in his story, and it gives away how every one of theirs ends.</p>':""}
  ${link?`<a class="go" href="${encodeURI(link)}" target="_blank" rel="noopener">Play ${m.name}</a>`:""}
  <video class="mban" ${matchMedia("(prefers-reduced-motion:reduce)").matches?"":"autoplay"} muted loop playsinline preload="metadata" src="img/banners/${m.id}.mp4" poster="img/banners/${m.id}.jpg" aria-hidden="true"></video>
@@ -91,7 +91,7 @@ function show(){const m=by(location.hash.slice(1));if(!m){dlg.open&&dlg.close();
  <h3>How to tell he likes you</h3><p>${m.tell}</p>
 
  ${Object.keys(m.ties).length?`<h3>The others</h3>${ties(m)}`:"<h3>The others</h3><p>They get very uncomfortable if you ask. They look at the empty chair, and then they look at you, and they say, \u201cWhat chair?\u201d</p>"}
- <button class="copy">Copy the link to this page</button></div></div>`;
+ <button class="copy">Copy the link to this page</button></div></div></div>`;
  if(!dlg.open){home=scrollY;dlg.showModal()}dlg.scrollTop=0;document.title=m.name+" | Born Under No Star"}
 dlg.addEventListener("click",e=>{if(e.target===dlg||e.target.closest(".close"))dlg.close();
  const c=e.target.closest(".copy");if(c){const u=location.href;(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>c.textContent="Link copied",()=>prompt("Copy this link:",u))}});

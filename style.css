@@ -257,3 +257,55 @@ html,a,button,summary,label,input,[role=button]{touch-action:manipulation}
 }
 /* each man's own banner on his page */
 dialog .mban{display:block;width:100%;height:auto;aspect-ratio:3/1;object-fit:cover;margin:1.8rem auto;box-shadow:0 12px 32px #000a}
+
+/* WALLS-START: painted walls. The top stays at the top, the middle repeats, the bottom stays at the bottom */
+.w-aldric{--f1:url(img/frames/aldric-top.webp);--f2:url(img/frames/aldric-mid.webp);--f3:url(img/frames/aldric-bot.webp);--t:0.512;--m:0.4;--b:0.596;--wall:#111114;--open:0.27;--sill:0.42}
+.w-torvald{--f1:url(img/frames/torvald-top.webp);--f2:url(img/frames/torvald-mid.webp);--f3:url(img/frames/torvald-bot.webp);--t:0.524;--m:0.242;--b:0.742;--wall:#1d0607;--open:0.35;--sill:0.43}
+.w-leopold{--f1:url(img/frames/leopold-top.webp);--f2:url(img/frames/leopold-mid.webp);--f3:url(img/frames/leopold-bot.webp);--t:0.494;--m:0.266;--b:0.748;--wall:#131315;--open:0.29;--sill:0.5}
+.w-anselm{--f1:url(img/frames/anselm-top.webp);--f2:url(img/frames/anselm-mid.webp);--f3:url(img/frames/anselm-bot.webp);--t:0.406;--m:0.35;--b:0.752;--wall:#12171f;--open:0.25;--sill:0.5}
+.w-aurelio{--f1:url(img/frames/aurelio-top.webp);--f2:url(img/frames/aurelio-mid.webp);--f3:url(img/frames/aurelio-bot.webp);--t:0.448;--m:0.276;--b:0.784;--wall:#270a02;--open:0.335;--sill:0.42}
+.w-bram{--f1:url(img/frames/bram-top.webp);--f2:url(img/frames/bram-mid.webp);--f3:url(img/frames/bram-bot.webp);--t:0.586;--m:0.274;--b:0.648;--wall:#1e0f08;--open:0.24;--sill:0.48}
+.w-roan{--f1:url(img/frames/roan-top.webp);--f2:url(img/frames/roan-mid.webp);--f3:url(img/frames/roan-bot.webp);--t:0.538;--m:0.348;--b:0.622;--wall:#190909;--open:0.27;--sill:0.43}
+.w-edmund{--f1:url(img/frames/edmund-top.webp);--f2:url(img/frames/edmund-mid.webp);--f3:url(img/frames/edmund-bot.webp);--t:0.598;--m:0.338;--b:0.572;--wall:#0d1415;--open:0.27;--sill:0.43}
+.w-nazir{--f1:url(img/frames/nazir-top.webp);--f2:url(img/frames/nazir-mid.webp);--f3:url(img/frames/nazir-bot.webp);--t:0.456;--m:0.278;--b:0.774;--wall:#0e0b10;--open:0.25;--sill:0.56}
+.w-ilya{--f1:url(img/frames/ilya-top.webp);--f2:url(img/frames/ilya-mid.webp);--f3:url(img/frames/ilya-bot.webp);--t:0.506;--m:0.284;--b:0.718;--wall:#051113;--open:0.24;--sill:0.5}
+.w-soren{--f1:url(img/frames/soren-top.webp);--f2:url(img/frames/soren-mid.webp);--f3:url(img/frames/soren-bot.webp);--t:0.5;--m:0.288;--b:0.72;--wall:#0d131a;--open:0.25;--sill:0.5}
+.w-caspian{--f1:url(img/frames/caspian-top.webp);--f2:url(img/frames/caspian-mid.webp);--f3:url(img/frames/caspian-bot.webp);--t:0.478;--m:0.348;--b:0.682;--wall:#0e0f14;--open:0.32;--sill:0.43}
+@media(min-width:1000px){
+.w-aldric{--f1:url(img/frames/aldric-top-xl.webp);--f2:url(img/frames/aldric-mid-xl.webp);--f3:url(img/frames/aldric-bot-xl.webp)}
+.w-torvald{--f1:url(img/frames/torvald-top-xl.webp);--f2:url(img/frames/torvald-mid-xl.webp);--f3:url(img/frames/torvald-bot-xl.webp)}
+.w-leopold{--f1:url(img/frames/leopold-top-xl.webp);--f2:url(img/frames/leopold-mid-xl.webp);--f3:url(img/frames/leopold-bot-xl.webp)}
+.w-anselm{--f1:url(img/frames/anselm-top-xl.webp);--f2:url(img/frames/anselm-mid-xl.webp);--f3:url(img/frames/anselm-bot-xl.webp)}
+.w-aurelio{--f1:url(img/frames/aurelio-top-xl.webp);--f2:url(img/frames/aurelio-mid-xl.webp);--f3:url(img/frames/aurelio-bot-xl.webp)}
+.w-bram{--f1:url(img/frames/bram-top-xl.webp);--f2:url(img/frames/bram-mid-xl.webp);--f3:url(img/frames/bram-bot-xl.webp)}
+.w-roan{--f1:url(img/frames/roan-top-xl.webp);--f2:url(img/frames/roan-mid-xl.webp);--f3:url(img/frames/roan-bot-xl.webp)}
+.w-edmund{--f1:url(img/frames/edmund-top-xl.webp);--f2:url(img/frames/edmund-mid-xl.webp);--f3:url(img/frames/edmund-bot-xl.webp)}
+.w-nazir{--f1:url(img/frames/nazir-top-xl.webp);--f2:url(img/frames/nazir-mid-xl.webp);--f3:url(img/frames/nazir-bot-xl.webp)}
+.w-ilya{--f1:url(img/frames/ilya-top-xl.webp);--f2:url(img/frames/ilya-mid-xl.webp);--f3:url(img/frames/ilya-bot-xl.webp)}
+.w-soren{--f1:url(img/frames/soren-top-xl.webp);--f2:url(img/frames/soren-mid-xl.webp);--f3:url(img/frames/soren-bot-xl.webp)}
+.w-caspian{--f1:url(img/frames/caspian-top-xl.webp);--f2:url(img/frames/caspian-mid-xl.webp);--f3:url(img/frames/caspian-bot-xl.webp)}
+}
+.info,.hall{container-type:inline-size}
+:where(.wall){--open:.07;--sill:.12;--t:0;--m:1;--b:0;--f1:none;--f2:none;--f3:none;--wall:#0a0f24}
+.w-ilya,.w-caspian{--pad:3.5rem}
+.wall{--fw:107cqw;position:relative;isolation:isolate;overflow:hidden;padding:calc(var(--fw)*var(--open)) var(--pad,2.95rem) calc(var(--fw)*var(--sill));background:var(--f1) 50% 0/var(--fw) auto no-repeat,var(--f3) 50% 100%/var(--fw) auto no-repeat,var(--wall)}
+.wall::before{content:"";position:absolute;z-index:-1;left:50%;width:var(--fw);translate:-50% 0;top:calc(var(--fw)*var(--t) - 1px);bottom:calc(var(--fw)*var(--b) - 1px);background:var(--f2) 0 0/100% calc(var(--fw)*var(--m)) no-repeat round}
+@media(min-width:760px){.wall{--fw:100cqw;padding-inline:17cqw}}
+dialog{max-width:78rem}
+.info:has(.wall){padding:0}
+.wall .gem{width:4.4rem;height:4.4rem;margin:0 auto .7rem}.wall .gem .sign{width:2.4rem;height:2.4rem}
+.wall p,.wall li{text-shadow:0 1px 6px #000,0 0 2px #000}
+.wall h2{filter:drop-shadow(0 3px 8px #000)}
+.wall .hook{text-align:center;text-wrap:balance}
+.wall h3,.wall p:not(.about){text-wrap:balance}
+.wall h3{font:700 1.34rem/1.2 "Cinzel Decorative",serif;text-align:center;text-shadow:0 2px 8px #000}
+.wall h3+p{text-align:center}
+.wall .said{text-align:center;text-wrap:balance}
+.wall .go,.wall .copy{display:table;margin-inline:auto}
+/* his banner hangs right across the pillars */
+dialog .wall .mban{width:100cqw;max-width:none;margin:2.2rem 0 2.2rem 50%;translate:-50% 0;border:4px solid transparent;border-inline:0;background:linear-gradient(#000,#000) padding-box,var(--foil) border-box;box-shadow:0 0 0 2px #05070f,0 0 44px 10px #000c,0 0 34px #ffcf6a59}
+/* jeweled gold buttons */
+.btn,.go,#bday button[type=submit],#bday button,.copy,.close,.mood button[aria-pressed=true]{position:relative;border:0;border-radius:99px;padding:.74rem 1.9rem;background:radial-gradient(circle at 1rem 50%,#8b1230 0 .2rem,#2a1604 .22rem .29rem,transparent .31rem),radial-gradient(circle at calc(100% - 1rem) 50%,#8b1230 0 .2rem,#2a1604 .22rem .29rem,transparent .31rem),var(--foil);color:#2a1604;font-weight:700;box-shadow:inset 0 2px 1px #fff9,inset 0 -3px 4px #6a3c0a99,0 0 0 2.5px #0b0e26,0 0 0 4px #d9a441,0 8px 22px #000a}
+.btn:hover,.go:hover,#bday button:hover,.copy:hover,.close:hover{filter:brightness(1.12)}
+.close{margin:.9rem 1rem 0 0;padding:.55rem 1.8rem}
+/* WALLS-END */
