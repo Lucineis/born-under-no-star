@@ -86,6 +86,7 @@ function show(){const m=by(location.hash.slice(1));if(!m){dlg.open&&dlg.close();
  <h2 id="pname" tabindex="-1" autofocus>${m.name}</h2><p>${m.title}. Looks ${m.looks}. ${m.realm?`His is ${m.realm}.`:"He hasn't got a realm. He's got an inn."}</p><p class="hook">${m.hook}</p><p class="about">${m.about}</p>
  ${m.last?'<p class="warn">Play him last. All twelve of the others are in his story, and it gives away how every one of theirs ends.</p>':""}
  ${link?`<a class="go" href="${encodeURI(link)}" target="_blank" rel="noopener">Play ${m.name}</a>`:""}
+ <video class="mban" ${matchMedia("(prefers-reduced-motion:reduce)").matches?"":"autoplay"} muted loop playsinline preload="metadata" src="img/banners/${m.id}.mp4" poster="img/banners/${m.id}.jpg" aria-hidden="true"></video>
  <p class="said">${say(m)}</p>
  <h3>How to tell he likes you</h3><p>${m.tell}</p>
 
